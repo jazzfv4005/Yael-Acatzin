@@ -5,11 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Para ti</title>
 
-<!-- ==========================================================
-     PERSONALIZACIÓN RÁPIDA: busca los bloques marcados con
-     ✏️ EDITA AQUÍ y cambia nombre, fotos y mensajes.
-     Las fotos van en la carpeta /images/ (foto1.jpg, foto2.jpg...)
-     ========================================================== -->
 
 <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -307,7 +302,7 @@
 <div id="fireflies"></div>
 <canvas id="confetti-canvas"></canvas>
 
-<!-- =============== FRASCO DE PAPELITOS =============== -->
+
 <section id="frasco">
   <p class="subtitulo">un frasco solo para ti</p>
 
@@ -333,7 +328,7 @@
   <p style="color:var(--lavanda); max-width:480px;">tarjetas te esperan adentro. toca el frasco para abrirlo y elige la que quieras leer hoy.</p>
   <p style="color:var(--lavanda); font-size:.85rem;" id="contador-papelitos">0 / 21 leídas</p>
 
-  <!-- frasco de vidrio, clic para abrir -->
+
   <svg id="frasco-svg" class="frasco-svg" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg" onclick="abrirFrasco()">
     <rect x="45" y="8" width="70" height="18" rx="4" fill="#8a6a35"/>
     <rect x="50" y="24" width="60" height="10" fill="#6e532a"/>
@@ -373,10 +368,9 @@
   </p>
 </section>
 
-<!-- ✏️ EDITA AQUÍ: pon tu canción de fondo. Coloca un archivo llamado
-     cancion.mp3 junto a este html, o cambia el src por el link de otra -->
+
 <audio id="audio-fondo" loop>
-  <source src="gifs/Goodbye.mp3" type="audio/mpeg">
+  <source src="Goodbye.mp3" type="audio/mpeg">
 </audio>
 
 <div id="musica-flotante" onclick="toggleMusica()">
@@ -387,15 +381,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
 <script>
 
-/* ---------------------------------------------------------
-   ✏️ EDITA AQUÍ: las 21 tarjetas del frasco.
-   type "quote"  -> frase + autor + icono (puedes cambiar el icono
-                     por una imagen/gif propio, ver renderTarjeta)
-   type "golden" -> el mensaje largo + foto
-   type "song"   -> el video de YouTube incrustado
-   Cada tarjeta usa una de las 21 animaciones (anim-1 ... anim-21),
-   ninguna se repite.
---------------------------------------------------------- */
+
 const TARJETAS = [
   // ===== FRASES INSPIRADORAS =====
 
@@ -441,45 +427,45 @@ const TARJETAS = [
 
 // ===== MENSAJES DE COMPAÑÍA =====
 
-{ type:"quote", gif:"gifs/comer.gif", icono:"🍔", color:"#F6D98A", texto:"¿Ya comiste? 🍔 No... ¿qué esperas? Ve a comer, chocosa. 😤❤️", autor:"Tu app" },
+{ type:"quote", gif:"comer.gif", icono:"🍔", color:"#F6D98A", texto:"¿Ya comiste? 🍔 No... ¿qué esperas? Ve a comer, chocosa. 😤❤️", autor:"Tu app" },
 
-{ type:"quote", gif:"gifs/cafe.gif", icono:"☕", color:"#8FC7E8", texto:"¿Ya hubo cafecito o todavía andamos funcionando con pura fe? ☕😂", autor:"Tu app" },
+{ type:"quote", gif:"cafe.gif", icono:"☕", color:"#8FC7E8", texto:"¿Ya hubo cafecito o todavía andamos funcionando con pura fe? ☕😂", autor:"Tu app" },
 
-{ type:"quote", gif:"gifs/agua.gif", icono:"💧", color:"#9FD8B8", texto:"Vengo a revisar algo importante... ¿ya tomaste awuita? 👀", autor:"Tu app" },
+{ type:"quote", gif:"agua.gif", icono:"💧", color:"#9FD8B8", texto:"Vengo a revisar algo importante... ¿ya tomaste awuita? 👀", autor:"Tu app" },
 
-{ type:"quote", gif:"gifs/dormir.gif", icono:"😴", color:"#B9AEE0", texto:"¿Qué tal dormiste? Espero que hoy tu corazón haya descansado un poquito.", autor:"Tu app" },
+{ type:"quote", gif:"dormir.gif", icono:"😴", color:"#B9AEE0", texto:"¿Qué tal dormiste? Espero que hoy tu corazón haya descansado un poquito.", autor:"Tu app" },
 
-{ type:"quote", gif:"gifs/abrazo.gif", icono:"🫂", color:"#F2A6C6", texto:"Si pudiera, te daría un abrazo. Mientras tanto, aquí tienes uno virtual. ❤️", autor:"Tu app" },
+{ type:"quote", gif:"abrazo.gif", icono:"🫂", color:"#F2A6C6", texto:"Si pudiera, te daría un abrazo. Mientras tanto, aquí tienes uno virtual. ❤️", autor:"Tu app" },
 
-{ type:"quote", gif:"gifs/alegriadeestar.gif", icono:"😊", color:"#F6D98A", texto:"Solo pasaba para recordarte que me alegra que sigas aquí.", autor:"Tu app" },
+{ type:"quote", gif:"alegriadeestar.gif", icono:"😊", color:"#F6D98A", texto:"Solo pasaba para recordarte que me alegra que sigas aquí.", autor:"Tu app" },
 
-{ type:"quote", gif:"gifs/music.gif", icono:"🎵", color:"#8FC7E8", texto:"Ve por tus audífonos y pon esa canción que tanto te gusta. 🎶", autor:"Tu app" },
+{ type:"quote", gif:"music.gif", icono:"🎵", color:"#8FC7E8", texto:"Ve por tus audífonos y pon esa canción que tanto te gusta. 🎶", autor:"Tu app" },
 
-{ type:"quote", gif:"gifs/chocolate.gif", icono:"🍫", color:"#F2A6C6", texto:"Si sobreviviste al día de hoy... ya te ganaste un chocolatito. 😌", autor:"Tu app" },
+{ type:"quote", gif:"chocolate.gif", icono:"🍫", color:"#F2A6C6", texto:"Si sobreviviste al día de hoy... ya te ganaste un chocolatito. 😌", autor:"Tu app" },
 
-{ type:"quote", gif:"gifs/sol.gif", icono:"☀️", color:"#F6D98A", texto:"Sal cinco minutitos al sol. A veces hace maravillas por el ánimo.", autor:"Tu app" },
+{ type:"quote", gif:"sol.gif", icono:"☀️", color:"#F6D98A", texto:"Sal cinco minutitos al sol. A veces hace maravillas por el ánimo.", autor:"Tu app" },
 
-{ type:"quote", gif:"gifs/respirar.gif", icono:"🌬️", color:"#9FD8B8", texto:"Respira despacito... no tienes que resolver toda tu vida hoy.", autor:"Tu app" },
+{ type:"quote", gif:"respirar.gif", icono:"🌬️", color:"#9FD8B8", texto:"Respira despacito... no tienes que resolver toda tu vida hoy.", autor:"Tu app" },
 
-{ type:"quote", gif:"gifs/besito.gif", icono:"💙", color:"#8FC7E8", texto:"Solo por si nadie te lo dijo hoy: qué bueno que existes.", autor:"Tu app" },
+{ type:"quote", gif:"besito.gif", icono:"💙", color:"#8FC7E8", texto:"Solo por si nadie te lo dijo hoy: qué bueno que existes.", autor:"Tu app" },
 
-{ type:"quote", gif:"gifs/gatodormir.gif", icono:"🐱", color:"#F2A6C6", texto:"Imagina que un gatito acaba de escoger tu regazo para dormir. Así de especial eres. 🐾", autor:"Tu app" },
+{ type:"quote", gif:"gatodormir.gif", icono:"🐱", color:"#F2A6C6", texto:"Imagina que un gatito acaba de escoger tu regazo para dormir. Así de especial eres. 🐾", autor:"Tu app" },
 
-{ type:"quote", gif:"gifs/descansar.gif", icono:"🌙", color:"#B9AEE0", texto:"No confundas descansar con rendirte. También necesitas recuperar fuerzas.", autor:"Tu app" },
+{ type:"quote", gif:"descansar.gif", icono:"🌙", color:"#B9AEE0", texto:"No confundas descansar con rendirte. También necesitas recuperar fuerzas.", autor:"Tu app" },
 
-{ type:"quote", gif:"gifs/orgulloso.gif", icono:"🥹", color:"#F6D98A", texto:"Estoy orgulloso de ti, aunque hoy sientas que no hiciste suficiente.", autor:"Tu app" },
+{ type:"quote", gif:"orgulloso.gif", icono:"🥹", color:"#F6D98A", texto:"Estoy orgulloso de ti, aunque hoy sientas que no hiciste suficiente.", autor:"Tu app" },
 
-{ type:"quote", gif:"gifs/relax.gif", icono:"🍵", color:"#9FD8B8", texto:"Haz una pausa. Prepárate algo rico y regálate cinco minutos solo para ti.", autor:"Tu app" },
+{ type:"quote", gif:"relax.gif", icono:"🍵", color:"#9FD8B8", texto:"Haz una pausa. Prepárate algo rico y regálate cinco minutos solo para ti.", autor:"Tu app" },
 
-{ type:"quote", gif:"gifs/seguirconmigo.gif", icono:"🌌", color:"#B9AEE0", texto:"Ya casi termina el día. Gracias por seguir aquí conmigo. 💙", autor:"Tu app" },
+{ type:"quote", gif:"seguirconmigo.gif", icono:"🌌", color:"#B9AEE0", texto:"Ya casi termina el día. Gracias por seguir aquí conmigo. 💙", autor:"Tu app" },
 
-{ type:"quote", gif:"gifs/amable.gif", icono:"✅", color:"#8FC7E8", texto:"Misión de hoy: comer, tomar agua y ser un poquito más amable contigo.", autor:"Tu app" },
+{ type:"quote", gif:"amable.gif", icono:"✅", color:"#8FC7E8", texto:"Misión de hoy: comer, tomar agua y ser un poquito más amable contigo.", autor:"Tu app" },
 
-{ type:"quote", gif:"gifs/florecer.gif", icono:"🌼", color:"#F2A6C6", texto:"No floreces todos los días... y eso también está bien.", autor:"Tu app" },
+{ type:"quote", gif:"florecer.gif", icono:"🌼", color:"#F2A6C6", texto:"No floreces todos los días... y eso también está bien.", autor:"Tu app" },
 
-{ type:"quote", gif:"gifs/gustoverte.gif", icono:"🤝", color:"#9FD8B8", texto:"Gracias por abrir la app otra vez. Siempre es bonito verte por aquí. 😊", autor:"Tu app" },
+{ type:"quote", gif:"gustoverte.gif", icono:"🤝", color:"#9FD8B8", texto:"Gracias por abrir la app otra vez. Siempre es bonito verte por aquí. 😊", autor:"Tu app" },
 
-{ type:"quote", gif:"gifs/reconfortante.gif", icono:"🥹", color:"#F6D98A", texto:"Si hoy fue un día pesado... ven, siéntate un ratito. Aquí no tienes que fingir que todo está bien.", autor:"Tu app" },
+{ type:"quote", gif:"reconfortante.gif", icono:"🥹", color:"#F6D98A", texto:"Si hoy fue un día pesado... ven, siéntate un ratito. Aquí no tienes que fingir que todo está bien.", autor:"Tu app" },
   { type:"golden" },
   { type:"song" }
 ];
@@ -487,8 +473,6 @@ const TARJETAS = [
 let tarjetasLeidas = 0;
 let frascoAbierto = false;
 
-/* ✏️ EDITA AQUÍ: el ID del video de YouTube de "Todo pasa" - Carla Morrison.
-   Puedes cambiarlo por otro video/canción si prefieres. */
 const VIDEO_ID = "w4Ulmn5NaHs";
 
 function renderTarjeta(t, i){
@@ -513,13 +497,13 @@ function contenidoModal(t){
       + '<p style="color:var(--oro); font-weight:600;">— '+t.autor+'</p>';
   }
   if(t.type === "golden"){
-    /* ✏️ EDITA AQUÍ: pon tu foto en images/foto-dorada.jpg */
+    
     return '<div class="marco-dorado">'
       + '<span class="marco-esquina esq-tl">✦</span>'
       + '<span class="marco-esquina esq-tr">✦</span>'
       + '<span class="marco-esquina esq-bl">✦</span>'
       + '<span class="marco-esquina esq-br">✦</span>'
-      + '<img class="modal-foto-dorada" src="gifs/IMG-20251231-WA0052.jpg" alt="foto" '
+      + '<img class="modal-foto-dorada" src="IMG-20251231-WA0052.jpg" alt="foto" '
       + 'onerror="this.src=\'https://via.placeholder.com/280x280/2E2A54/E8B95F?text=tu+foto+aqu%C3%AD\'">'
       + '</div>'
       + '<p class="marco-leyenda">✦ para ti ✦</p>'
@@ -612,13 +596,6 @@ function crearLuciernagas(n){
 }
 crearLuciernagas(28);
 
-/* ---------------------------------------------------------
-   Música: intenta sonar sola al cargar. Los navegadores
-   bloquean el audio con sonido si no ha habido ninguna
-   interacción todavía, así que si el intento falla, la
-   dejamos lista para arrancar con el primer toque/click/scroll
-   en cualquier parte de la página (no solo el botón).
---------------------------------------------------------- */
 function sincronizarBotonMusica(){
   const audio = document.getElementById('audio-fondo');
   const icono = document.getElementById('icono-musica');
@@ -639,7 +616,7 @@ function intentarAutoplay(){
     promesa.then(()=>{
       sincronizarBotonMusica();
     }).catch(()=>{
-      // el navegador lo bloqueó: la arrancamos en cuanto haya cualquier interacción
+  
       const arrancarConInteraccion = () => {
         audio.play().then(sincronizarBotonMusica).catch(()=>{});
       };
@@ -651,9 +628,6 @@ function intentarAutoplay(){
 }
 intentarAutoplay();
 
-/* ---------------------------------------------------------
-   Confetti simple sin librerías externas
---------------------------------------------------------- */
 function celebrar(){
   const canvas = document.getElementById('confetti-canvas');
   canvas.width = window.innerWidth;
