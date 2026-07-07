@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti</title>
+
+<!-- ==========================================================
+     PERSONALIZACIÓN RÁPIDA: busca los bloques marcados con
+     ✏️ EDITA AQUÍ y cambia nombre, fotos y mensajes.
+     Las fotos van en la carpeta /images/ (foto1.jpg, foto2.jpg...)
+     ========================================================== -->
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --noche:      #1B1B3A;
+    --noche2:     #2E2A54;
+    --oro:        #E8B95F;
+    --rosa:       #F2A6C6;
+    --crema:      #FDF8F0;
+    --lavanda:    #A9A6C4;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background: linear-gradient(180deg, var(--noche) 0%, var(--noche2) 100%);
+    color: var(--crema);
+    font-family:'Quicksand', sans-serif;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display-font{
+    font-family:'Fraunces', serif;
+  }
+
+  section{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding: 4rem 1.25rem;
+    text-align:center;
+  }
+
+  /* ---------- firmas / firefly particles ---------- */
+  #fireflies{
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:1;
+  }
+  .firefly{
+    position:absolute;
+    width:4px; height:4px;
+    background: var(--oro);
+    border-radius:50%;
+    box-shadow: 0 0 6px 2px rgba(232,185,95,0.6);
+    animation: float-firefly linear infinite;
+    opacity:0.7;
+  }
+  @keyframes float-firefly{
+    0%   { transform: translateY(0) translateX(0); opacity:0; }
+    10%  { opacity:0.8; }
+    50%  { transform: translateY(-40vh) translateX(20px); }
+    90%  { opacity:0.6; }
+    100% { transform: translateY(-90vh) translateX(-15px); opacity:0; }
+  }
+
+  .btn-cielo{
+    background: transparent;
+    border: 1.5px solid var(--oro);
+    color: var(--oro);
+    padding: .6rem 1.6rem;
+    border-radius: 30px;
+    font-family:'Quicksand', sans-serif;
+    font-weight:600;
+    letter-spacing:.03em;
+    transition: all .25s ease;
+  }
+  .btn-cielo:hover{
+    background: var(--oro);
+    color: var(--noche);
+  }
+
+  /* ---------- mensajes ---------- */
+  #mensajes{ z-index:2; }
+  .grid-mensajes{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap:1.2rem;
+    max-width:700px;
+    width:100%;
+    margin-top:2rem;
+  }
+  .card-mensaje{
+    background: rgba(255,255,255,0.05);
+    border:1px solid rgba(232,185,95,0.25);
+    border-radius:16px;
+    padding:1.6rem 1.2rem;
+    cursor:pointer;
+    transition: all .3s ease;
+  }
+  .card-mensaje:hover{
+    background: rgba(232,185,95,0.1);
+    transform: translateY(-4px);
+    border-color: var(--oro);
+  }
+  .card-mensaje i{ font-size:1.6rem; margin-bottom:.6rem; display:block; }
+
+  /* ---------- musica ---------- */
+  #musica{ z-index:2; }
+  .reproductor{
+    background: rgba(255,255,255,0.05);
+    border:1px solid rgba(232,185,95,0.25);
+    border-radius:18px;
+    padding:2rem;
+    max-width:420px;
+    width:100%;
+  }
+
+  /* ---------- cierre ---------- */
+  #cierre{ z-index:2; }
+  #cierre h2{ font-size:clamp(1.6rem,5vw,2.4rem); }
+
+  canvas#confetti-canvas{
+    position:fixed; inset:0; pointer-events:none; z-index:50;
+  }
+
+  .subtitulo{
+    color: var(--rosa);
+    text-transform:uppercase;
+    letter-spacing:.15em;
+    font-size:.8rem;
+    margin-bottom:1rem;
+  }
+
+  /* ---------- licoris radiata (flor decorativa) ---------- */
+  .flor-wrap{ width:140px; margin:0 auto 1rem; opacity:.9; }
+  .petalo{
+    transform-origin: 100px 100px;
+    animation: mecer 6s ease-in-out infinite;
+  }
+  @keyframes mecer{
+    0%,100%{ transform: rotate(0deg); }
+    50%{ transform: rotate(2deg); }
+  }
+
+  /* ---------- frasco de papelitos ---------- */
+  #frasco{ z-index:2; }
+  .frasco-svg{ width:130px; margin:0 auto .8rem; display:block; cursor:pointer; transition: transform .3s ease; }
+  .frasco-svg:hover{ transform: scale(1.05) rotate(-2deg); }
+  .frasco-svg.abierto{ opacity:.35; transform: scale(.9); }
+  .grid-papelitos{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap:1rem;
+    max-width:680px;
+    width:100%;
+    margin: 1.5rem auto 0;
+  }
+  @keyframes revelarTarjeta{
+    from{ opacity:0; transform: translateY(24px) scale(.85); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
+  .papelito{
+    border-radius:14px;
+    padding: 1.2rem .5rem .9rem;
+    cursor:pointer;
+    color:#2c2419;
+    text-align:center;
+    transition: transform .25s ease, box-shadow .25s ease;
+    position:relative;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    animation: revelarTarjeta .5s ease both;
+  }
+  .papelito:hover{ transform: translateY(-5px) scale(1.04); box-shadow: 0 10px 22px rgba(0,0,0,0.3); }
+  .papelito .icono{ font-size:1.8rem; display:block; margin-bottom:.3rem; }
+  .papelito .etiqueta{ font-size:.68rem; font-weight:600; opacity:.75; }
+  .papelito .check{
+    position:absolute; top:6px; right:8px;
+    font-size:.75rem; color:#1f5c3d;
+    display:none;
+  }
+  .papelito.leido .check{ display:block; }
+  .papelito.leido{ opacity:.55; }
+  .papelito.especial{ box-shadow: 0 8px 24px rgba(0,0,0,0.35); border:2px solid rgba(255,255,255,0.5); }
+
+  .modal-emoji-grande{ font-size:2.6rem; margin-bottom:1rem; display:block; }
+  .modal-gif{
+    width:100%; max-width:220px;
+    border-radius:14px;
+    margin: 0 auto 1rem;
+    display:block;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.4);
+  }
+
+  /* ---------- marco dorado para la foto especial ---------- */
+  .marco-dorado{
+    position:relative;
+    width:100%; max-width:280px;
+    margin: 0 auto 1.2rem;
+    padding:10px;
+    border-radius:16px;
+    background: linear-gradient(145deg, #F6D98A, #C9922E 45%, #8a6a2d);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.15) inset;
+  }
+  .marco-dorado::before{
+    content:"";
+    position:absolute; inset:5px;
+    border-radius:11px;
+    border:1.5px dashed rgba(255,255,255,0.55);
+    pointer-events:none;
+  }
+  .marco-dorado .marco-esquina{
+    position:absolute;
+    width:20px; height:20px;
+    color:#FDF8F0;
+    font-size:1.1rem;
+    line-height:1;
+  }
+  .marco-dorado .esq-tl{ top:-4px; left:-4px; }
+  .marco-dorado .esq-tr{ top:-4px; right:-4px; transform:scaleX(-1); }
+  .marco-dorado .esq-bl{ bottom:-4px; left:-4px; transform:scaleY(-1); }
+  .marco-dorado .esq-br{ bottom:-4px; right:-4px; transform:scale(-1); }
+  .modal-foto-dorada{
+    width:100%;
+    border-radius:9px;
+    display:block;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+  }
+  .marco-leyenda{
+    color: var(--oro);
+    font-size:.75rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    margin: -.4rem 0 1.2rem;
+  }
+
+  /* ---------- 20 animaciones distintas de apertura ---------- */
+  @keyframes a1{from{opacity:0; transform:translateY(50px);}to{opacity:1; transform:translateY(0);}}
+  @keyframes a2{from{opacity:0; transform:translateY(-50px);}to{opacity:1; transform:translateY(0);}}
+  @keyframes a3{from{opacity:0; transform:scale(.4);}to{opacity:1; transform:scale(1);}}
+  @keyframes a4{from{opacity:0; transform:scale(1.6);}to{opacity:1; transform:scale(1);}}
+  @keyframes a5{from{opacity:0; transform:perspective(600px) rotateX(80deg);}to{opacity:1; transform:perspective(600px) rotateX(0);}}
+  @keyframes a6{from{opacity:0; transform:perspective(600px) rotateY(80deg);}to{opacity:1; transform:perspective(600px) rotateY(0);}}
+  @keyframes a7{from{opacity:0; transform:translateX(80px);}to{opacity:1; transform:translateX(0);}}
+  @keyframes a8{from{opacity:0; transform:translateX(-80px);}to{opacity:1; transform:translateX(0);}}
+  @keyframes a9{0%{opacity:0; transform:rotate(-20deg) scale(.7);}100%{opacity:1; transform:rotate(0) scale(1);}}
+  @keyframes a10{0%{transform:scale(.3);}50%{transform:scale(1.08);}75%{transform:scale(.94);}100%{transform:scale(1);}}
+  @keyframes a11{0%{opacity:0; transform:translateX(-140px) rotate(-140deg);}100%{opacity:1; transform:translateX(0) rotate(0);}}
+  @keyframes a12{0%{transform:rotate(14deg);}30%{transform:rotate(-10deg);}60%{transform:rotate(6deg);}100%{transform:rotate(0);}}
+  @keyframes a13{0%{transform:scale(1);}30%{transform:scale(1.1) rotate(2deg);}60%{transform:scale(1.1) rotate(-2deg);}100%{transform:scale(1) rotate(0);}}
+  @keyframes a14{0%{transform:translateX(0);}25%{transform:translateX(-10px);}50%{transform:translateX(8px);}75%{transform:translateX(-6px);}100%{transform:translateX(0);}}
+  @keyframes a15{0%{opacity:0; transform:scale(.1) rotate(25deg);}70%{transform:scale(1.05) rotate(-3deg);}100%{opacity:1; transform:scale(1) rotate(0);}}
+  @keyframes a16{0%{opacity:0; transform:translateX(140px) skewX(-25deg);}100%{opacity:1; transform:translateX(0) skewX(0);}}
+  @keyframes a17{0%{opacity:0; filter:blur(10px); transform:scale(1.4);}100%{opacity:1; filter:blur(0); transform:scale(1);}}
+  @keyframes a18{0%{transform:scale(0);}45%{transform:scale(1.25);}70%{transform:scale(.9);}85%{transform:scale(1.05);}100%{transform:scale(1);}}
+  @keyframes a19{0%{opacity:0; transform:rotate(340deg) scale(.2);}100%{opacity:1; transform:rotate(0) scale(1);}}
+  @keyframes a20{0%{opacity:0; transform:scaleY(0); }100%{opacity:1; transform:scaleY(1);}}
+  @keyframes a21{0%{opacity:0; transform:translateY(30px) scale(.85) rotate(-6deg);}60%{transform:translateY(-4px) scale(1.03) rotate(2deg);}100%{opacity:1; transform:translateY(0) scale(1) rotate(0);}}
+
+  .anim-1{animation:a1 .5s ease both;} .anim-2{animation:a2 .5s ease both;}
+  .anim-3{animation:a3 .45s ease both;} .anim-4{animation:a4 .45s ease both;}
+  .anim-5{animation:a5 .55s ease both;} .anim-6{animation:a6 .55s ease both;}
+  .anim-7{animation:a7 .5s ease both;} .anim-8{animation:a8 .5s ease both;}
+  .anim-9{animation:a9 .5s ease both;} .anim-10{animation:a10 .55s ease both;}
+  .anim-11{animation:a11 .6s ease both;} .anim-12{animation:a12 .6s ease both;}
+  .anim-13{animation:a13 .6s ease both;} .anim-14{animation:a14 .55s ease both;}
+  .anim-15{animation:a15 .6s ease both;} .anim-16{animation:a16 .5s ease both;}
+  .anim-17{animation:a17 .55s ease both;} .anim-18{animation:a18 .6s ease both;}
+  .anim-19{animation:a19 .6s ease both;} .anim-20{animation:a20 .45s ease both; transform-origin: top;}
+  .anim-21{animation:a21 .6s ease both;}
+
+  /* ---------- reproductor flotante persistente ---------- */
+  #musica-flotante{
+    position:fixed;
+    bottom:1.2rem; right:1.2rem;
+    z-index:40;
+    background: rgba(46,42,84,0.9);
+    border:1px solid rgba(232,185,95,0.4);
+    border-radius:30px;
+    padding:.5rem .9rem;
+    display:flex; align-items:center; gap:.5rem;
+    cursor:pointer;
+    backdrop-filter: blur(4px);
+  }
+  #musica-flotante span{ font-size:1.1rem; }
+  #musica-flotante small{ color:var(--lavanda); }
+
+  @media (prefers-reduced-motion: reduce){
+    .firefly, .petalo{ animation:none !important; }
+    html{ scroll-behavior:auto; }
+    [class^="anim-"]{ animation:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="fireflies"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<!-- =============== FRASCO DE PAPELITOS =============== -->
+<section id="frasco">
+  <p class="subtitulo">un frasco solo para ti</p>
+
+  <!-- flor licoris radiata, decorativa -->
+  <svg class="flor-wrap" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g class="petalo">
+      <circle cx="100" cy="100" r="6" fill="#E8B95F"/>
+      <g stroke="#C81D3B" stroke-width="2" fill="none" stroke-linecap="round">
+        <path d="M100,100 C95,70 60,55 40,25"/>
+        <path d="M100,100 C110,68 90,40 78,10"/>
+        <path d="M100,100 C118,72 140,60 160,30"/>
+        <path d="M100,100 C122,78 150,80 178,65"/>
+        <path d="M100,100 C123,95 155,105 182,110"/>
+        <path d="M100,100 C118,118 135,140 150,168"/>
+        <path d="M100,100 C100,125 105,155 108,185"/>
+        <path d="M100,100 C82,120 65,145 48,170"/>
+        <path d="M100,100 C78,100 50,110 22,120"/>
+        <path d="M100,100 C77,82 48,80 18,72"/>
+      </g>
+    </g>
+  </svg>
+
+  <p style="color:var(--lavanda); max-width:480px;">tarjetas te esperan adentro. toca el frasco para abrirlo y elige la que quieras leer hoy.</p>
+  <p style="color:var(--lavanda); font-size:.85rem;" id="contador-papelitos">0 / 21 leídas</p>
+
+  <!-- frasco de vidrio, clic para abrir -->
+  <svg id="frasco-svg" class="frasco-svg" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg" onclick="abrirFrasco()">
+    <rect x="45" y="8" width="70" height="18" rx="4" fill="#8a6a35"/>
+    <rect x="50" y="24" width="60" height="10" fill="#6e532a"/>
+    <path d="M35,34 L125,34 L118,185 Q118,195 108,195 L52,195 Q42,195 42,185 Z"
+          fill="rgba(200,225,235,0.12)" stroke="rgba(232,185,95,0.5)" stroke-width="2"/>
+    <circle cx="65" cy="90" r="5" fill="#F2A6C6" opacity="0.8"/>
+    <circle cx="95" cy="110" r="5" fill="#9FD8B8" opacity="0.8"/>
+    <circle cx="78" cy="140" r="5" fill="#E8B95F" opacity="0.8"/>
+    <circle cx="60" cy="150" r="5" fill="#8FC7E8" opacity="0.8"/>
+    <circle cx="100" cy="70" r="5" fill="#B9AEE0" opacity="0.8"/>
+  </svg>
+  <p id="frasco-hint" style="color:var(--oro); font-size:.85rem; cursor:pointer;" onclick="abrirFrasco()">toca el frasco ↑</p>
+
+  <div class="grid-papelitos" id="grid-papelitos" style="display:none;"></div>
+</section>
+
+<!-- Modal único: se adapta según el tipo de tarjeta -->
+<div class="modal fade" id="modalPapelito" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content" id="modal-papelito-content" style="background: var(--noche2); color: var(--crema); border:1px solid rgba(232,185,95,0.3); border-radius:18px;">
+      <div class="modal-body p-4 text-center" id="modal-papelito-texto"></div>
+      <div class="modal-footer border-0 justify-content-center pb-4">
+        <button type="button" class="btn-cielo" data-bs-dismiss="modal">cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =============== CIERRE =============== -->
+<section id="cierre">
+  <p class="subtitulo">para terminar</p>
+  <h2>esto es solo un recordatorio</h2>
+  <p style="max-width:480px; color:var(--lavanda); margin:1rem 0 2rem;">
+    de que los días grises pasan, de que no estás sola en esto,
+    y de que hay alguien pensando en ti incluso cuando no lo dices.
+    aquí sigo, para lo que necesites.
+  </p>
+</section>
+
+<!-- ✏️ EDITA AQUÍ: pon tu canción de fondo. Coloca un archivo llamado
+     cancion.mp3 junto a este html, o cambia el src por el link de otra -->
+<audio id="audio-fondo" loop>
+  <source src="gifs/Goodbye.mp3" type="audio/mpeg">
+</audio>
+
+<div id="musica-flotante" onclick="toggleMusica()">
+  <span id="icono-musica">🎵</span>
+  <small id="texto-musica">tocar música</small>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+
+/* ---------------------------------------------------------
+   ✏️ EDITA AQUÍ: las 21 tarjetas del frasco.
+   type "quote"  -> frase + autor + icono (puedes cambiar el icono
+                     por una imagen/gif propio, ver renderTarjeta)
+   type "golden" -> el mensaje largo + foto
+   type "song"   -> el video de YouTube incrustado
+   Cada tarjeta usa una de las 21 animaciones (anim-1 ... anim-21),
+   ninguna se repite.
+--------------------------------------------------------- */
+const TARJETAS = [
+  // ===== FRASES INSPIRADORAS =====
+
+{ type:"quote", gif:"assets/gifs/sunrise.gif", icono:"🌅", color:"#F6D98A", texto:"No te rindas. Las piedras en tu camino también pueden convertirse en escalones.", autor:"Anónimo" },
+
+{ type:"quote", gif:"assets/gifs/rocket.gif", icono:"✈️", color:"#8FC7E8", texto:"Cuando todo parezca ir contra ti, recuerda que los aviones despegan contra el viento.", autor:"Henry Ford" },
+
+{ type:"quote", gif:"assets/gifs/mountain.gif", icono:"🏔️", color:"#9FD8B8", texto:"Las montañas más altas también se conquistan paso a paso.", autor:"Anónimo" },
+
+{ type:"quote", gif:"assets/gifs/stars.gif", icono:"✨", color:"#B9AEE0", texto:"Incluso la noche más oscura termina cuando sale el sol.", autor:"Anónimo" },
+
+{ type:"quote", gif:"assets/gifs/butterfly.gif", icono:"🦋", color:"#F2A6C6", texto:"Hoy puede doler, pero no va a doler para siempre.", autor:"Anónimo" },
+
+{ type:"quote", gif:"assets/gifs/flower.gif", icono:"🌸", color:"#F2A6C6", texto:"Sé paciente contigo. También las flores necesitan tiempo para florecer.", autor:"Anónimo" },
+
+{ type:"quote", gif:"assets/gifs/ocean.gif", icono:"🌊", color:"#8FC7E8", texto:"Respira. Ninguna tormenta dura para siempre.", autor:"Anónimo" },
+
+{ type:"quote", gif:"assets/gifs/fire.gif", icono:"🔥", color:"#F6D98A", texto:"Caer no te hace débil. Levantarte demuestra tu fuerza.", autor:"Anónimo" },
+
+{ type:"quote", gif:"assets/gifs/path.gif", icono:"🛤️", color:"#9FD8B8", texto:"No tienes que avanzar rápido. Solo no dejes de caminar.", autor:"Anónimo" },
+
+{ type:"quote", gif:"assets/gifs/rainbow.gif", icono:"🌈", color:"#B9AEE0", texto:"Después de la lluvia siempre aparece un nuevo comienzo.", autor:"Anónimo" },
+
+{ type:"quote", gif:"assets/gifs/light.gif", icono:"💡", color:"#F6D98A", texto:"No mires atrás preguntando '¿por qué?'. Mira adelante preguntando '¿por qué no?'", autor:"Alberto Mur" },
+
+{ type:"quote", gif:"assets/gifs/tree.gif", icono:"🌳", color:"#9FD8B8", texto:"Crecer también significa aprender a levantarte después de caer.", autor:"Anónimo" },
+
+{ type:"quote", gif:"assets/gifs/moon.gif", icono:"🌙", color:"#B9AEE0", texto:"Las estrellas solo brillan cuando el cielo está oscuro.", autor:"Anónimo" },
+
+{ type:"quote", gif:"assets/gifs/heart.gif", icono:"❤️", color:"#F2A6C6", texto:"Tu valor no depende de los días difíciles que atravieses.", autor:"Anónimo" },
+
+{ type:"quote", gif:"assets/gifs/leaf.gif", icono:"🍃", color:"#9FD8B8", texto:"Un pequeño paso hoy vale más que mil planes para mañana.", autor:"Anónimo" },
+
+{ type:"quote", gif:"assets/gifs/bridge.gif", icono:"🌉", color:"#8FC7E8", texto:"No todos los puentes se cruzan corriendo. Algunos se cruzan despacio.", autor:"Anónimo" },
+
+{ type:"quote", gif:"assets/gifs/compass.gif", icono:"🧭", color:"#8FC7E8", texto:"Perderte también puede ser parte del camino para encontrarte.", autor:"Anónimo" },
+
+{ type:"quote", gif:"assets/gifs/sparkles.gif", icono:"⭐", color:"#F6D98A", texto:"Nunca subestimes lo lejos que puedes llegar si sigues intentándolo.", autor:"Anónimo" },
+
+{ type:"quote", gif:"assets/gifs/clouds.gif", icono:"☁️", color:"#B9AEE0", texto:"No puedes controlar el viento, pero sí ajustar las velas.", autor:"Anónimo" },
+
+{ type:"quote", gif:"assets/gifs/balloon.gif", icono:"🎈", color:"#F2A6C6", texto:"Lo mejor de tu historia todavía puede estar por escribirse.", autor:"Anónimo" },
+
+// ===== MENSAJES DE COMPAÑÍA =====
+
+{ type:"quote", gif:"gifs/comer.gif", icono:"🍔", color:"#F6D98A", texto:"¿Ya comiste? 🍔 No... ¿qué esperas? Ve a comer, chocosa. 😤❤️", autor:"Tu app" },
+
+{ type:"quote", gif:"gifs/cafe.gif", icono:"☕", color:"#8FC7E8", texto:"¿Ya hubo cafecito o todavía andamos funcionando con pura fe? ☕😂", autor:"Tu app" },
+
+{ type:"quote", gif:"gifs/agua.gif", icono:"💧", color:"#9FD8B8", texto:"Vengo a revisar algo importante... ¿ya tomaste awuita? 👀", autor:"Tu app" },
+
+{ type:"quote", gif:"gifs/dormir.gif", icono:"😴", color:"#B9AEE0", texto:"¿Qué tal dormiste? Espero que hoy tu corazón haya descansado un poquito.", autor:"Tu app" },
+
+{ type:"quote", gif:"gifs/abrazo.gif", icono:"🫂", color:"#F2A6C6", texto:"Si pudiera, te daría un abrazo. Mientras tanto, aquí tienes uno virtual. ❤️", autor:"Tu app" },
+
+{ type:"quote", gif:"gifs/alegriadeestar.gif", icono:"😊", color:"#F6D98A", texto:"Solo pasaba para recordarte que me alegra que sigas aquí.", autor:"Tu app" },
+
+{ type:"quote", gif:"gifs/music.gif", icono:"🎵", color:"#8FC7E8", texto:"Ve por tus audífonos y pon esa canción que tanto te gusta. 🎶", autor:"Tu app" },
+
+{ type:"quote", gif:"gifs/chocolate.gif", icono:"🍫", color:"#F2A6C6", texto:"Si sobreviviste al día de hoy... ya te ganaste un chocolatito. 😌", autor:"Tu app" },
+
+{ type:"quote", gif:"gifs/sol.gif", icono:"☀️", color:"#F6D98A", texto:"Sal cinco minutitos al sol. A veces hace maravillas por el ánimo.", autor:"Tu app" },
+
+{ type:"quote", gif:"gifs/respirar.gif", icono:"🌬️", color:"#9FD8B8", texto:"Respira despacito... no tienes que resolver toda tu vida hoy.", autor:"Tu app" },
+
+{ type:"quote", gif:"gifs/besito.gif", icono:"💙", color:"#8FC7E8", texto:"Solo por si nadie te lo dijo hoy: qué bueno que existes.", autor:"Tu app" },
+
+{ type:"quote", gif:"gifs/gatodormir.gif", icono:"🐱", color:"#F2A6C6", texto:"Imagina que un gatito acaba de escoger tu regazo para dormir. Así de especial eres. 🐾", autor:"Tu app" },
+
+{ type:"quote", gif:"gifs/descansar.gif", icono:"🌙", color:"#B9AEE0", texto:"No confundas descansar con rendirte. También necesitas recuperar fuerzas.", autor:"Tu app" },
+
+{ type:"quote", gif:"gifs/orgulloso.gif", icono:"🥹", color:"#F6D98A", texto:"Estoy orgulloso de ti, aunque hoy sientas que no hiciste suficiente.", autor:"Tu app" },
+
+{ type:"quote", gif:"gifs/relax.gif", icono:"🍵", color:"#9FD8B8", texto:"Haz una pausa. Prepárate algo rico y regálate cinco minutos solo para ti.", autor:"Tu app" },
+
+{ type:"quote", gif:"gifs/seguirconmigo.gif", icono:"🌌", color:"#B9AEE0", texto:"Ya casi termina el día. Gracias por seguir aquí conmigo. 💙", autor:"Tu app" },
+
+{ type:"quote", gif:"gifs/amable.gif", icono:"✅", color:"#8FC7E8", texto:"Misión de hoy: comer, tomar agua y ser un poquito más amable contigo.", autor:"Tu app" },
+
+{ type:"quote", gif:"gifs/florecer.gif", icono:"🌼", color:"#F2A6C6", texto:"No floreces todos los días... y eso también está bien.", autor:"Tu app" },
+
+{ type:"quote", gif:"gifs/gustoverte.gif", icono:"🤝", color:"#9FD8B8", texto:"Gracias por abrir la app otra vez. Siempre es bonito verte por aquí. 😊", autor:"Tu app" },
+
+{ type:"quote", gif:"gifs/reconfortante.gif", icono:"🥹", color:"#F6D98A", texto:"Si hoy fue un día pesado... ven, siéntate un ratito. Aquí no tienes que fingir que todo está bien.", autor:"Tu app" },
+  { type:"golden" },
+  { type:"song" }
+];
+
+let tarjetasLeidas = 0;
+let frascoAbierto = false;
+
+/* ✏️ EDITA AQUÍ: el ID del video de YouTube de "Todo pasa" - Carla Morrison.
+   Puedes cambiarlo por otro video/canción si prefieres. */
+const VIDEO_ID = "w4Ulmn5NaHs";
+
+function renderTarjeta(t, i){
+  if(t.type === "quote"){
+    return '<span class="icono">'+t.icono+'</span><span class="etiqueta">tarjeta '+(i+1)+'</span>';
+  }
+  if(t.type === "golden"){
+    return '<span class="icono">🎁</span><span class="etiqueta">tarjeta dorada</span>';
+  }
+  return '<span class="icono">🎵</span><span class="etiqueta">tu canción</span>';
+}
+
+function contenidoModal(t){
+  if(t.type === "quote"){
+    const gifHtml = t.gif
+      ? '<img class="modal-gif" src="'+t.gif+'" alt="" '
+        + 'onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';">'
+        + '<span class="modal-emoji-grande" style="display:none;">'+t.icono+'</span>'
+      : '<span class="modal-emoji-grande">'+t.icono+'</span>';
+    return gifHtml
+      + '<p style="font-size:1.15rem; line-height:1.7; font-style:italic;">"'+t.texto+'"</p>'
+      + '<p style="color:var(--oro); font-weight:600;">— '+t.autor+'</p>';
+  }
+  if(t.type === "golden"){
+    /* ✏️ EDITA AQUÍ: pon tu foto en images/foto-dorada.jpg */
+    return '<div class="marco-dorado">'
+      + '<span class="marco-esquina esq-tl">✦</span>'
+      + '<span class="marco-esquina esq-tr">✦</span>'
+      + '<span class="marco-esquina esq-bl">✦</span>'
+      + '<span class="marco-esquina esq-br">✦</span>'
+      + '<img class="modal-foto-dorada" src="gifs/IMG-20251231-WA0052.jpg" alt="foto" '
+      + 'onerror="this.src=\'https://via.placeholder.com/280x280/2E2A54/E8B95F?text=tu+foto+aqu%C3%AD\'">'
+      + '</div>'
+      + '<p class="marco-leyenda">✦ para ti ✦</p>'
+      + '<div style="font-size:1.02rem; line-height:1.85; text-align:left;">'
+      + '<p>No siempre tendremos días, noches y meses buenos; la vida es complicada. Pero yo conocí a una señorita que extraño, que anda por ahí sintiendo que el mundo se le viene encima, bloqueada, diría ella. Y está bien.</p>'
+      + '<p>No te castigues ni te sobreesfuerces por cosas que no están en tus manos. Cualquier adversidad va a llegar; abraza tu dolor, acéptalo, no lo niegues ni corras de él, porque solo así ese momento difícil va a pasar.</p>'
+      + '<p>Yo te quiero. Ferchis te ama. Tu mami también te ama, y yo igual. Está bien si estos meses no puedes.</p>'
+      + '<p>Sabes que estoy aquí: puedes recargarte, descansar, hablar o simplemente compartir el silencio conmigo. Lo que necesites, solo pídemelo. Está bien no poder con todo.</p>'
+      + '<p>No estás sola. Mira a esa mujer tan fuerte, resiliente, amorosa, un poco odiosa y chocosa — jaja. ¿Sabes de qué me acordé? De cuando no dejabas de reírte de mí por no saber desabrochar tu bra, dios mío. Te veías tan bonita riendo a carcajadas.</p>'
+      + '<p>Ánimo, mujer. Yo sé que puedes. Solo dame el permiso, la oportunidad de sentir, y así vas a encontrar la paz que tanto buscas.</p>'
+      + '<p style="margin-bottom:0;">Y así va a regresar esa mujer de vestido rojo que conocí algún día.</p>'
+      + '</div>';
+  }
+  return '<p style="color:var(--lavanda); margin-bottom:1rem;">"todo pasa", como dice la canción — y también pasan los días buenos, una y otra vez</p>'
+    + '<div style="position:relative; width:100%; padding-top:56.25%; border-radius:14px; overflow:hidden;">'
+    + '<iframe src="https://www.youtube.com/embed/'+VIDEO_ID+'" title="canción" '
+    + 'style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" '
+    + 'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+}
+
+function crearTarjetas(){
+  const grid = document.getElementById('grid-papelitos');
+  TARJETAS.forEach((t, i)=>{
+    const div = document.createElement('div');
+    div.className = 'papelito' + (t.type !== 'quote' ? ' especial' : '');
+    div.style.background = t.type === 'golden'
+      ? 'linear-gradient(160deg, #F6D98A, #C9922E)'
+      : t.type === 'song'
+        ? 'linear-gradient(160deg, #8FC7E8, #3D77A6)'
+        : t.color;
+    div.innerHTML = renderTarjeta(t, i) + '<span class="check">✓</span>';
+    div.style.animationDelay = (i * 0.05) + 's';
+    div.onclick = function(){
+      if(!div.classList.contains('leido')){
+        div.classList.add('leido');
+        tarjetasLeidas++;
+        document.getElementById('contador-papelitos').textContent = tarjetasLeidas + ' / 21 leídas';
+      }
+      const contenido = document.getElementById('modal-papelito-content');
+      contenido.className = contenido.className.replace(/anim-\d+/g,'').trim();
+      void contenido.offsetWidth;
+      contenido.classList.add('anim-' + ((i % 21) + 1));
+      document.getElementById('modal-papelito-texto').innerHTML = contenidoModal(t);
+      const modal = new bootstrap.Modal(document.getElementById('modalPapelito'));
+      modal.show();
+    };
+    grid.appendChild(div);
+  });
+}
+
+function abrirFrasco(){
+  if(frascoAbierto) return;
+  frascoAbierto = true;
+  document.getElementById('frasco-svg').classList.add('abierto');
+  document.getElementById('frasco-hint').style.display = 'none';
+  const grid = document.getElementById('grid-papelitos');
+  grid.style.display = 'grid';
+  crearTarjetas();
+}
+
+function toggleMusica(){
+  const audio = document.getElementById('audio-fondo');
+  const icono = document.getElementById('icono-musica');
+  const texto = document.getElementById('texto-musica');
+  if(audio.paused){
+    audio.play().catch(()=>{});
+    icono.textContent = '⏸️';
+    texto.textContent = 'pausar música';
+  } else {
+    audio.pause();
+    icono.textContent = '🎵';
+    texto.textContent = 'tocar música';
+  }
+}
+
+/* ---------------------------------------------------------
+   Luciérnagas de fondo (decorativas)
+--------------------------------------------------------- */
+function crearLuciernagas(n){
+  const contenedor = document.getElementById('fireflies');
+  for(let i=0;i<n;i++){
+    const f = document.createElement('div');
+    f.className = 'firefly';
+    f.style.left = Math.random()*100 + 'vw';
+    f.style.bottom = -Math.random()*20 + 'vh';
+    f.style.animationDuration = (8 + Math.random()*10) + 's';
+    f.style.animationDelay = (Math.random()*10) + 's';
+    contenedor.appendChild(f);
+  }
+}
+crearLuciernagas(28);
+
+/* ---------------------------------------------------------
+   Música: intenta sonar sola al cargar. Los navegadores
+   bloquean el audio con sonido si no ha habido ninguna
+   interacción todavía, así que si el intento falla, la
+   dejamos lista para arrancar con el primer toque/click/scroll
+   en cualquier parte de la página (no solo el botón).
+--------------------------------------------------------- */
+function sincronizarBotonMusica(){
+  const audio = document.getElementById('audio-fondo');
+  const icono = document.getElementById('icono-musica');
+  const texto = document.getElementById('texto-musica');
+  if(!audio.paused){
+    icono.textContent = '⏸️';
+    texto.textContent = 'pausar música';
+  } else {
+    icono.textContent = '🎵';
+    texto.textContent = 'tocar música';
+  }
+}
+
+function intentarAutoplay(){
+  const audio = document.getElementById('audio-fondo');
+  const promesa = audio.play();
+  if(promesa !== undefined){
+    promesa.then(()=>{
+      sincronizarBotonMusica();
+    }).catch(()=>{
+      // el navegador lo bloqueó: la arrancamos en cuanto haya cualquier interacción
+      const arrancarConInteraccion = () => {
+        audio.play().then(sincronizarBotonMusica).catch(()=>{});
+      };
+      ['click','touchstart','keydown','scroll'].forEach(ev=>{
+        window.addEventListener(ev, arrancarConInteraccion, { once:true, passive:true });
+      });
+    });
+  }
+}
+intentarAutoplay();
+
+/* ---------------------------------------------------------
+   Confetti simple sin librerías externas
+--------------------------------------------------------- */
+function celebrar(){
+  const canvas = document.getElementById('confetti-canvas');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const ctx = canvas.getContext('2d');
+  const colores = ['#E8B95F','#F2A6C6','#A9A6C4','#FDF8F0'];
+  let particulas = [];
+  for(let i=0;i<140;i++){
+    particulas.push({
+      x: Math.random()*canvas.width,
+      y: -20 - Math.random()*canvas.height*0.5,
+      r: 3 + Math.random()*4,
+      color: colores[Math.floor(Math.random()*colores.length)],
+      vy: 2 + Math.random()*3,
+      vx: -1 + Math.random()*2,
+      rot: Math.random()*360
+    });
+  }
+  let frames = 0;
+  function loop(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particulas.forEach(p=>{
+      p.y += p.vy; p.x += p.vx; p.rot += 4;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.r,-p.r,p.r*2,p.r*2);
+      ctx.restore();
+    });
+    frames++;
+    if(frames < 160){
+      requestAnimationFrame(loop);
+    } else {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+  }
+  loop();
+}
+</script>
+</body>
+</html>
